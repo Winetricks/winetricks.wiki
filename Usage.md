@@ -1,9 +1,10 @@
-Using `winetricks` is as simple as invoking it (from version `20170823`):
+Using `winetricks` is as simple as invoking it (from version `20180603`):
 
     Usage: /usr/bin/winetricks [options] [command|verb|path-to-verb] ...
     Executes given verbs.  Each verb installs an application or changes a setting.
 
     Options:
+        --country=CC      Set country code to CC and don't detect your IP address
         --force           Don't check whether packages were already installed
         --gui             Show gui diagnostics even when driven by commandline
         --isolate         Install each app or game in its own bottle (WINEPREFIX)
@@ -33,6 +34,7 @@ Using `winetricks` is as simple as invoking it (from version `20170823`):
     list-manual-download  list verbs which download with some help from the user
     list-installed        list already-installed verbs
     prefix=foobar         select WINEPREFIX=/home/$USER/.local/share/wineprefixes/foobar
+    annihilate            Delete ALL DATA AND APPLICATIONS INSIDE THIS WINEPREFIX
 
 Depending on if `winetricks` was installed system-wide or not, or if it's not otherwise added to the user's `PATH`, it will be necessary to execute it directly either by making the script file an executable, or use a command such as `sh`.
 
