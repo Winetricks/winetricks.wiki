@@ -1,4 +1,4 @@
-Using `winetricks` is as simple as invoking it (from version `20190912`):
+Help text from version `20190912`:
 
     Usage: /usr/bin/winetricks [options] [command|verb|path-to-verb] ...
     Executes given verbs.  Each verb installs an application or changes a setting.
@@ -38,8 +38,8 @@ Using `winetricks` is as simple as invoking it (from version `20190912`):
     prefix=foobar         select WINEPREFIX=/home/$USER/.local/share/wineprefixes/foobar
     annihilate            Delete ALL DATA AND APPLICATIONS INSIDE THIS WINEPREFIX
 
-Depending on if `winetricks` was installed system-wide or not, or if it's not otherwise added to the user's `PATH`, it will be necessary to execute it directly either by making the script file an executable, or use a command such as `sh`.
+Depending on if Winetricks was installed system-wide or not, or if it's not otherwise added to the user's `PATH`, it will be necessary to execute it directly either by making the script file an executable, or use a command such as `sh`.
 
-To use `winetricks` with a different Wine prefix than what has been set as the default, the `WINEPREFIX` environment variable can be used:
+To use Winetricks with a different Wine prefix than what has been set as the default, the `WINEPREFIX` environment variable can be used:
 
     WINEPREFIX="/path/to/prefix" winetricks [options] [command|verb|path-to-verb] ...
