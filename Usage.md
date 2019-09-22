@@ -35,7 +35,7 @@ Using `winetricks` is as simple as invoking it (from version `20190912`):
     arch=32|64            create wineprefix with 32 or 64 bit, this option must be
                           given before prefix=foobar and will not work in case of
                           the default wineprefix.
-    prefix=foobar         select WINEPREFIX=/home/zimi/.local/share/wineprefixes/foobar
+    prefix=foobar         select WINEPREFIX=/home/$USER/.local/share/wineprefixes/foobar
     annihilate            Delete ALL DATA AND APPLICATIONS INSIDE THIS WINEPREFIX
 
 Depending on if `winetricks` was installed system-wide or not, or if it's not otherwise added to the user's `PATH`, it will be necessary to execute it directly either by making the script file an executable, or use a command such as `sh`.
