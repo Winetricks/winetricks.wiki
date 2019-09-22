@@ -1,4 +1,4 @@
-Using `winetricks` is as simple as invoking it (from version `20180603`):
+Using `winetricks` is as simple as invoking it (from version `20190912`):
 
     Usage: /usr/bin/winetricks [options] [command|verb|path-to-verb] ...
     Executes given verbs.  Each verb installs an application or changes a setting.
@@ -14,7 +14,6 @@ Using `winetricks` is as simple as invoking it (from version `20180603`):
         --no-clean        Don't delete temp directories (useful during debugging)
     -q, --unattended      Don't ask any questions, just install automatically
     -r, --ddrescue        Retry hard when caching scratched discs
-        --showbroken      Even show verbs that are currently broken in wine
     -t  --torify          Run downloads under torify, if available
         --verify          Run (automated) GUI tests for verbs, if available
     -v, --verbose         Echo all commands as they are executed
@@ -33,7 +32,10 @@ Using `winetricks` is as simple as invoking it (from version `20180603`):
     list-download         list verbs which download automatically
     list-manual-download  list verbs which download with some help from the user
     list-installed        list already-installed verbs
-    prefix=foobar         select WINEPREFIX=/home/$USER/.local/share/wineprefixes/foobar
+    arch=32|64            create wineprefix with 32 or 64 bit, this option must be
+                          given before prefix=foobar and will not work in case of
+                          the default wineprefix.
+    prefix=foobar         select WINEPREFIX=/home/zimi/.local/share/wineprefixes/foobar
     annihilate            Delete ALL DATA AND APPLICATIONS INSIDE THIS WINEPREFIX
 
 Depending on if `winetricks` was installed system-wide or not, or if it's not otherwise added to the user's `PATH`, it will be necessary to execute it directly either by making the script file an executable, or use a command such as `sh`.
