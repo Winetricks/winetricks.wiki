@@ -27,20 +27,20 @@ Recipes (also called verbs) are bourne shell scripts that are sourced by the fro
 
 Each recipe consists of metadata followed by a function.
 
-The metadata looks like this: w_metadata verbname category \ key=value \ key=value \ ...
+The metadata looks like this: ```w_metadata verbname category \ key=value \ key=value \ ...```
 
 where legal categories are 'apps' or 'games' at the moment.
 
-e.g. w_metadata wog games \ title="World of Goo Demo" \ publisher="2D Boy" \ year="2008" \ media="download" \ file1="WorldOfGooDemo.1.0.exe"
+e.g. ```w_metadata wog games \ title="World of Goo Demo" \ publisher="2D Boy" \ year="2008" \ media="download" \ file1="WorldOfGooDemo.1.0.exe"```
 
 A simple function looks like this:
-
+```
 load_bioshock_demo() {
-w_download http://us.download.nvidia.com/downloads/nZone/demos/nzd_BioShockPC.zip 7a19186602cec5210e4505b58965e8c04945b3cf
-w_try_cd "$W_TEMP" w_try unzip -q "$W_CACHE/$W_PACKAGE"/nzd_BioShockPC.zip
-w_try_cd "BioShock PC Demo" w_try wine setup.exe
+    w_download http://us.download.nvidia.com/downloads/nZone/demos/nzd_BioShockPC.zip 7a19186602cec5210e4505b58965e8c04945b3cf
+    w_try_cd "$W_TEMP" w_try unzip -q "$W_CACHE/$W_PACKAGE"/nzd_BioShockPC.zip
+    w_try_cd "BioShock PC Demo" w_try wine setup.exe
 }
-
+```
 Supported metadata
 
 For the moment, the list of supported metadata elements is kept short on purpose. More will be added when needed.
