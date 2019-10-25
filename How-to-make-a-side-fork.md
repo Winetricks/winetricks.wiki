@@ -4,6 +4,13 @@ This is stub documentation proceed with care
 
 Sometimes there are proposed merge requests in winetricks that you may need for your wineapp to work that are not yet available in winetricks source. This is a guide how to grab required commits into your side-fork.
 
+## TL;DR
+1) fork winetricks
+2) clone in your system
+3) make a new branch from master (git checkout -b my_cool_branch) 
+4) fetch references (git fetch) 
+5) git cherry-pick <commit>
+
 Note that you need a `git` (https://git-scm.com/) for this process which should be available in all linux distributions.
 
 1. **Fork winetricks**<br>
