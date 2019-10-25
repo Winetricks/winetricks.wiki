@@ -16,7 +16,7 @@ Navigate on your forked repository (which will be present on your profile) and c
 
 Note that for SSH method you need to set up SSH keys: https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
 
-We recommend cloning in `/usr/src/<your_repository>` which is defined by File System Hierarchy 3.0 (https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html) as optional directory on sources
+We recommend cloning in `/usr/src/<your_repository>` which is defined by File System Hierarchy 3.0 (https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch04s12.html) as optional directory for source code
 
 Example: `git clone <url_here> /usr/src`
 
