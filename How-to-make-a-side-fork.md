@@ -2,7 +2,8 @@ This is stub documentation proceed with care
 
 ---
 
-Sometimes there are proposed merge requests in winetricks that you may need for your wineapp to work that are not yet available in winetricks source. This is a guide how to grab required commits into your side-fork.
+Sometimes there are proposed merge requests in winetricks that you may need for your wineapp to work that are not yet available in winetricks source.
+This is a guide how to grab required commits into your side-fork.
 
 ## TL;DR
 1) fork winetricks
