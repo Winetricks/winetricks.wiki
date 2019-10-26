@@ -3,7 +3,10 @@ This is stub documentation proceed with care
 ---
 
 Sometimes there are proposed merge requests in winetricks that you may need for your wineapp to work that are not yet available in winetricks source.
-This is a guide how to grab required commits into your side-fork.
+
+This is a guide how to grab required commits into your side-fork. Note that these proposed merge requests in https://github.com/Winetricks/winetricks/pulls are usually experimental so use them on your own risk and make sure to read the code to see what is it doing. 
+
+Don't be afraid to ask and make a review, any feedback is appreciated as long as it's relevant.
 
 ## TL;DR
 1) fork winetricks
@@ -29,9 +32,9 @@ We recommend cloning in `/usr/src/<your_repository>` which is defined by File Sy
 Example: `git clone <url_here> /usr/src`
 
 3. **Make a new branch with your commit aside of master**<br>
-We will be 'cherry-picking' commits that are made for master branch on winetricks for this you need to make a new branch using `git checkout -b my_cool_branch` (replace `my_cool_branch` with your preffered name) and switch on it using `git checkout my_cool_branch`.
+We will be 'cherry-picking' commits that are made for master branch on winetricks for this you need to make a new branch using `git checkout -b my_cool_branch` (replace `my_cool_branch` with your preferred name) and switch on it using `git checkout my_cool_branch`.
 
-Note that you should be invoking git commands inside your repository directory or by using `git worktree=path checkout -b my_cool_branch`
+Note that you should be invoking git commands inside your repository directory or by using `git worktree=path checkout -b my_cool_branch` (where path is path to your git repository in your system)
 
 4. **Cherrypicking commits**<br>
 For this example we are referencing: https://github.com/Winetricks/winetricks/issues/1280 and assuming that you need a commit from https://github.com/Winetricks/winetricks/pull/1393 which has hotfix for a uninmplemented feature in wine (https://bugs.winehq.org/show_bug.cgi?id=47565)
