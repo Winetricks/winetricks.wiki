@@ -13,7 +13,7 @@ Don't be afraid to ask and make a review, any feedback is appreciated as long as
 2) clone in your system
 3) make a new branch from master (git checkout -b my_cool_branch) 
 4) fetch references (git fetch) 
-5) git cherry-pick <commit>
+5) git cherry-pick \<commit\>
 
 Note that you need a `git` (https://git-scm.com/) for this process which should be available in all linux distributions.
 
