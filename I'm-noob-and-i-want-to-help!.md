@@ -1,8 +1,8 @@
-This is a stub documentation targeted on users/developers who are unable to make a contribution up-to-standard with attempt to educate the community.
+This is a stub documentation targeted on users/developers who are unable or not confident to make a contribution up-to-standard with attempt to educate the community.
 
 ---
 
-This guide is targeted on users/developers who are unable to make a contribution up-to-standard and who wants to contribute in winetricks.
+This guide is targeted on users/developers who are unable or not confident to make a contribution up-to-standard and who wants to contribute in winetricks.
 
 **Don't be afraid to contribute! We are happy to teach you!**
 
@@ -13,23 +13,26 @@ This is a list of contributors willing to teach new commers, feel free to contac
 #### 1. Fork winetricks
 Since you don't have write access to winetricks you need to fork the repository.
 
-Navigate on winetricks repository (https://github.com/Winetricks/winetricks) and fork it:
+Navigate to winetricks repository (https://github.com/Winetricks/winetricks) and fork it:
 ![image](https://user-images.githubusercontent.com/11302521/68093743-e09cc300-fe66-11e9-9af9-7e30c2d03334.png)
 
+This is going to create a new repository 'winetricks' with content of current upstream winetricks on your github profile to which you have full access.
+
 #### 2. Clone winetricks
+
+Note that you may need to set up SSH keys to be able to use `git@github.com:owner/repository` format - https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
+
 Using `git` clone the repository in your system:
 
 ```sh
-# SYNOPSIS: git clone url/to/repository path/to/clone/repository
+# SYNOPSIS: git clone url/to/repository path/to/clone/repository (https://git-scm.com/docs/git-clone)
 git clone git@github.com:Winetricks/winetricks.git /usr/src
 
-# or using HTML format in case you dont have SSH set-up
+# or using HTML format in case you don not have SSH set-up
 git clone https://github.com/Winetricks/winetricks.git /usr/src
 ```
 
 Note that `git` should be available on all linux distributions.
-
-Note that you may need to set up SSH keys to be able to use `git@github.com:owner/repository` format - https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh
 
 Note that you can get the url on the repository from:
 ![image](https://user-images.githubusercontent.com/11302521/68093799-6b7dbd80-fe67-11e9-85b0-3fd6b5df72bc.png)
