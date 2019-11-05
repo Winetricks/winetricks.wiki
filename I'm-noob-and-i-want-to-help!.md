@@ -91,3 +91,14 @@ Go on github and make a new Merge Request (or as github calls it 'Pull request')
 
 If you are not confident that your merge request is up to standard then make a **DRAFT** merge request:
 ![image](https://user-images.githubusercontent.com/11302521/68093873-69682e80-fe68-11e9-9db5-f0a79a2831d9.png)
+
+---
+
+# Basics of wine
+
+### What is WINEPREFIX?
+Wineprefix is sandboxed window environment in your system that is being used by applications run on wine.
+
+By default (and if `WINEPREFIX` environment variable is blank) wine is using `$HOME/.wine`. 
+
+If you want to use different `WINEPREFIX` then you need to specify a new path in `WINEPREFIX` variable.
