@@ -51,7 +51,7 @@ The following sections explain how to create a new verb in winetricks.
 
 ## Verb Metadata
 
-The w_metadata line tells winetricks about the verb. The above example, though, it doesn't tell winetricks all it should. A more complete version would look more like this:
+The `w_metadata` line tells winetricks about the verb. The above example, though, it doesn't tell winetricks all it should. A more complete version would look more like this:
 
 ```
 w_metadata osmos_example games \ 
@@ -87,9 +87,10 @@ This should install it into the default wineprefix (`~/.wine`).
 Try it now!
 
 Make sure that... 
+
 * winetricks doesn't return until the installer is really done 
-* the verb shows up in `winetricks XXXX.verb list-cached` after you install it. (If it doesn't, you probably got the file1 metadata wrong.) 
-* the verb shows up in `winetricks XXXX.verb list-installed` after you install it. (If it doesn't, you probably got the installed_exe1 metadata wrong.) 
+* the verb shows up in `winetricks XXXX.verb list-cached` after you install it. (If it doesn't, you probably got the `file1` metadata wrong.) 
+* the verb shows up in `winetricks XXXX.verb list-installed` after you install it. (If it doesn't, you probably got the `installed_exe1` metadata wrong.) 
 * the game actually runs well without any hacks or workarounds
 
 `list-cached` and `list-installed` won't really know about the verb until it is integrated into winetricks itself. (Putting `XXXX.verb` on the commandline before `list-cached` and `list-installed` is too awkward for real use, it's just for testing.)
@@ -110,9 +111,15 @@ See TamingTroublesomeTitles for some tips on finding workarounds.
 
 ## Installers that don't wait
 
-If winetricks finishes before the installer is done, that probably means you need to use ahk_do to run an [Autohotkey](https://www.autohotkey.com/) script to wait for the installer to finish. For instance, in the above example, instead of `$WINE OsmosDemo_Installer_1.5.6.exe`, you could do `w_ahk_do " 
-run OsmosDemo_Installer_1.5.6.exe winwait, Osmos Demo Setup, Installation Complete WinWaitClose 
-"`
+If winetricks finishes before the installer is done, that probably means you need to use `ahk_do` to run an [Autohotkey](https://www.autohotkey.com/) script to wait for the installer to finish. For instance, in the above example, instead of `$WINE OsmosDemo_Installer_1.5.6.exe`, you could use `_w_ahk_do`:
+
+```
+w_ahk_do " 
+    run OsmosDemo_Installer_1.5.6.exe 
+    WinWait, Osmos Demo Setup, Installation Complete 
+    WinWaitClose 
+"
+```
 
 ## Installing from DVD
 
