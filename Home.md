@@ -1,4 +1,4 @@
-Introduction
+# Introduction
 
 Many people have written front ends for wine that allow managing multiple wine bottles and let users contribute recipes for installing various applications.
 
@@ -13,7 +13,7 @@ Directories
 *     Any non-standard metadata for frontend 'myfe' will live in subdirectory myfe of the wineprefix
 *     These should be compliant with the XDG spec: http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html
 
-Cleaning up a prefix
+# Cleaning up a prefix
 
 It is our hope that acceptable removal of a prefix should be as simple as deleting the prefix -- this means, for instance, that menu items disappear and front ends "know" that the prefix and its associated apps are gone.
 
@@ -41,7 +41,10 @@ load_bioshock_demo() {
     w_try_cd "BioShock PC Demo" w_try wine setup.exe
 }
 ```
-Supported metadata
+
+# Contributing to Winetricks
+
+## Supported metadata
 
 For the moment, the list of supported metadata elements is kept short on purpose. More will be added when needed.
 * file1 - file to check in cache to see if installer is cached
@@ -51,7 +54,8 @@ For the moment, the list of supported metadata elements is kept short on purpose
 * wineversion - version of wine known to work (optional), e.g. 2.0.1.
 
 The 'wineversion' metadata should be familiar to PlayOnLinux scripters. Other front ends may choose to ignore this field (e.g. wisotool will ignore it because wisotool is partly aimed at Wine developers, who always want to use the one they just built).
-Predefined Variables
+
+## Predefined Variables
 
 Recipes can rely on the following variables being set before they are executed:
 
@@ -76,7 +80,7 @@ Recipes can rely on the following variables being set before they are executed:
 *     W_TMP - a Unix path to a directory which exists and is empty when the function starts, and is deleted when the function exits. This is where to unpack .zip files, etc.
 *     W_TMP_WIN - same as W_TMP, but as a Windows path
 
-Predefined Functions
+## Predefined Functions
 
 Recipes may call any of the following shell functions:
 
