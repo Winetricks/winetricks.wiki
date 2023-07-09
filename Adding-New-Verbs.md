@@ -148,14 +148,95 @@ Installing a Steam title from DVD is experimental; for now, do `STEAM_DVD=1` bef
 
 Unattended mode is optional. Most users won't need this. You should skip this the first few times you contribute winetricks verbs.
 
-If you want the verb to be run by the winetricks automated regression test, you'll need to support unattended mode. If you're lucky, this means passing the right commandline options to the installer. See [unattended.sf.net](https://unattended.sourceforge.net/installers.php) for tips on common commandline options to enable unattended (sometimes called silent) mode.
+If you want the verb to be run by the winetricks automated regression test, you'll need to support unattended mode. If you're lucky, this means passing the right commandline options to the installer. See [unattended.sourceforge.net](https://unattended.sourceforge.net/installers.php) for tips on common commandline options to enable unattended (sometimes called silent) mode.
 
-If you're unlucky, this means using AutoHotkey to click buttons for the user.
+A lot of installers provide the `\S` command-line option for a silent install. We only want to trigger a silent install when `winetricks` is invoked with `-q` or `--unattended`. For that, we check `$W_OPT_UNATTENDED` to see if the user wants an unattended install. If it is non-empty, the user has enabled unattended mode. 
 
-Look at some of the existing verbs in winetricks to see how they do it. Osmos uses AutoHotkey to click buttons for the user; office2007pro and penpenxmas use magic commandline options.
+You can check whether the variable is non-empty by using parameter expansion: `${W_OPT_UNATTENDED:+ /S}`. See the Parameter Expansion section in the manpage for `bash (1)` for more information on this option, or the [GNU Project's web documentation](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html).
+
+If you're unlucky, the installer may not provide an unattended install option. If that is the case, you need to use AutoHotkey to click buttons for the user.
+
+Look at some of the existing verbs in winetricks to see how they do it. `Osmos` uses AutoHotkey to click buttons for the user; `office2007pro` and `penpenxmas` use magic commandline options.
 
 ## Contributing your verb
 
 Once you get a verb working, you can contribute it to Winetricks by sending it to the winetricks-dev mailing list, or by opening a pull request at https://github.com/Winetricks/winetricks/pulls.
 
 Thanks!
+
+# Practical Example 1: OpenTTD
+
+OpenTTD is a small transit simulator that has a nice download page that already has sha1sums. We'll use the win7 installer version in this example.
+
+## Step 1
+
+First, start out by creating a file named `openttd.verb`, which containing a basic verb definition as described above.
+
+```
+w_metadata openttd games 
+    title="OpenTDD (inspired by Transit Tycoon Deluxe)" \
+    publisher="openttd.org" \
+    year="2011" \
+    media="download" \
+    file1="openttd-1.1.0-windows-win32.exe"
+
+load_openttd()
+{ 
+    w_download http://binaries.openttd.org/releases/1.1.0/openttd-1.1.0-windows-win32.exe f6c42da8614577e022cb2f4496ff470a89f4c6c7 
+    cd "$W_CACHE/openttd" $WINE openttd-1.1.0-windows-win32.exe 
+} 
+```
+
+Then test it by running `winetricks openttd.verb`.
+
+Hey, presto, it installs and runs!
+
+## Step 2: Define `installed_exe1`
+
+Now see where the game got installed. The easiest way to do this in a terminal is to install the aliases described in CommandlineTips, then do `prefix openttd goc`. 
+
+That takes you to the top of the virtual C drive for the new game. You can then use bash's tab completion to avoid having to type out Program Files in full, e.g. `cd Pro<TAB>/Open<TAB>` followed by `ls`.
+
+And there you see `openttd.exe`. Now you know where the game's executable lives, and can fill in the `installed_exe1` line at the end of the metadata:
+
+```
+w_metadata openttd games \ 
+    title="OpenTTD (inspired by Transit Tycoon Deluxe)" \
+    publisher="openttd.org" \
+    year="2011" \
+    media="download" \
+    file1="openttd-1.1.0-windows-win32.exe" \
+    installed_exe1="$W_PROGRAMS_X86_WIN/OpenTTD/openttd.exe"
+```
+
+Now test to make sure the install check works:
+
+```
+winetricks openttd.verb list-installed
+```
+
+OpenTTD should show up in the list of installed games.
+
+## Step 3: Make Unattended Installs (`-q`) Work
+
+This step is optional, but it helps the winetricks maintainer verify he hasn't broken your verb later.
+
+See [Unattended Mode](#unattended-mode) for more explanation.
+
+First, check to see if the game's installer has an unattended (or silent) install option. You can often tell by paging through the non-binary data in the executable. You can do this for OpenTTD by running `cd ~/.cache/winetricks/openttd` followed by `strings openttd-1.1.0-windows-win32.exe | less`.
+
+There is a lot of garbage to wade through, but after paging down 14 times, you might see `http://nsis.sf.net/NSIS_Error`. Aha! 
+
+According to [http://unattended.sourceforge.net/installers.php](https://unattended.sourceforge.net/installers.php), NSIS installers will usually attempt a silent install if you provide the `/S` (must be uppercase) option. Trying this out interactively with `wine openttd-1.1.0-windows-win32.exe /S` verifies that it really works, and installs the game without drawing the window. 
+
+All we need to do to support silent mode is change our script to use `/S` when `$W_OPT_UNATTENDED` is non-empty, e.g. by using the fancy `${W_OPT_UNATTENDED:+ /S}` syntax.
+
+The verb body will now look like this:
+
+```
+load_openttd()
+{ 
+    w_download http://binaries.openttd.org/releases/1.1.0/openttd-1.1.0-windows-win32.exe f6c42da8614577e022cb2f4496ff470a89f4c6c7 
+    cd "$W_CACHE/openttd" $WINE openttd-1.1.0-windows-win32.exe ${W_OPT_UNATTENDED:+ /S} 
+}
+```
