@@ -7,11 +7,12 @@ It would be nice if the bottles managed by these front ends were interchangeable
 It would also be nice if the user-contributed recipes were interchangeable, e.g. if you could use a recipe written for one front end with other front ends. We could then have a global repository of recipes which would grow much faster than the isolated recipe repository for any individual front end.
 
 And what the heck, it would be nice if menu items for the apps disappeared properly when you delete the bottle. (That probably just requires creating symlinks from ~/.local/applications/foo into ~/.local/share/wine/foo/xdgmenu or something like that; the devil is in the details.)
-Directories
 
-*     $XDG_DATA_HOME/wine (this defaults to $HOME/.local/share/wine) - directory where all the wineprefixes will live
-*     Any non-standard metadata for frontend 'myfe' will live in subdirectory myfe of the wineprefix
-*     These should be compliant with the XDG spec: http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html
+## Directories
+
+* `$XDG_DATA_HOME/wine` (this defaults to `$HOME/.local/share/wine`) - directory where all the wineprefixes will live
+* Any non-standard metadata for frontend `myfe` will live in subdirectory `myfe` of the wineprefix
+* These should be compliant with the XDG spec: http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html
 
 # Cleaning up a prefix
 
