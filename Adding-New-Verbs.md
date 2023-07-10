@@ -66,7 +66,9 @@ w_metadata osmos_example games \
 * **file1** identifies the filename of a downloadable installer, so winetricks can know if it needs to download more. (Or, for a DVD game, file1 is the volume name of the first disc plus ".iso".)
 * **installed_exe1** (or **installed_file1**) is the path to a file the verb installs. This is the **Windows Path**, not the Unix Path. Winetricks uses it as a shortcut for knowing if a verb has already been run, and skips over the load function if it has. This can be especially helpful for dependency installation into existing prefixes.
 
-Try to follow the existing standards for naming verbs. Demos, for instance, should end with demo
+See the [Supported Metadata](https://github.com/Winetricks/winetricks/wiki#supported-metadata) section for a full list of labels you can use.
+
+Try to follow the existing standards for naming verbs. Demos, for instance, should end with demo.
 
 ## Verb Body
 
@@ -164,13 +166,13 @@ Once you get a verb working, you can contribute it to Winetricks by sending it t
 
 Thanks!
 
-# Practical Example 1: OpenTTD
+# Practical Example: OpenTTD
 
 OpenTTD is a small transit simulator that has a nice download page that already has sha1sums. We'll use the win7 installer version in this example.
 
-## Step 1
+## Step 1: Create a Minimum Working Example
 
-First, start out by creating a file named `openttd.verb`, which containing a basic verb definition as described above.
+First, start out by creating a file named `openttd.verb`, which contains a basic verb definition as described above.
 
 ```
 w_metadata openttd games 
