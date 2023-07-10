@@ -45,7 +45,7 @@ load_bioshock_demo() {
 
 # Contributing to Winetricks
 
-If you want to add a new verb, see [Adding A New Verb](https://github.com/Winetricks/winetricks/wiki/Adding-New-Verbs)
+If you want to add a new verb, see [Adding A New Verb](https://github.com/Winetricks/winetricks/wiki/Adding-New-Verbs).
 
 ## Supported metadata
 
