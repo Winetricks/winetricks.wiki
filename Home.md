@@ -27,7 +27,8 @@ TODO: this is a bit tricky implementation. Steps:
 ## Unresolved issues
 
 Software Center would like to be able to list and remove Wine prefixes, but to do this it needs to know "the purpose" of each one. This generally means a specific app, however it's quite possible for a given prefix to have more than one program installed. We'll need some sort of way of indicating this (perhaps new metadata?)
-Recipes (verbs)
+
+# Recipes (verbs)
 
 Recipes (also called verbs) are bourne shell scripts that are sourced by the front end. They may call functions defined by the front end; all such functions are lowercase and start with `w_`. They may read variables defined by the front end; all such variables are uppercase, and most start with `W_`. The winetricks environment variable `WINE` and the standard Wine variable `WINEPREFIX` are obeyed.
 
