@@ -4,7 +4,7 @@ Every summer, Google sponsors students to work on existing open source projects.
 
 Eventually, Wine will be able to run most Windows applications without any fiddling. In the meantime, Winetricks is there to work around Wine bugs for users... and to submit high-quality problem reports to the Wine developers, so the bugs can be fixed.
 
-Adding support for a game or app to Winetricks means Posix shell scripting, Autohotkey scripting, and interacting with the Wine developers to report Wine bugs. (See AddingNewVerbs.)
+Adding support for a program to Winetricks means Posix shell scripting, Autohotkey scripting, and interacting with the Wine developers to report Wine bugs. (See AddingNewVerbs.)
 
 The result is not only a stronger Wine installer regression test, but also a whole lot of happy users.
 
@@ -53,14 +53,6 @@ Winetricks currently only supports 32 bits. An older release had partial support
 
 This means adding more translated strings to the script, as well as installing language-specific versions of apps. See also http://code.google.com/p/winetricks/issues/detail?id=11
 
-## Support a new game store
-
-Winetricks already supports Steam and GOG.com (or will shortly), but there are lots more places offering digital download of games, e.g. [Amazon Game Downloads](http://www.amazon.com/s/ref=vg_nav_gd_allgames?ie=UTF8&search-alias=videogames&field-browse=979455011) or [Direct2Drive](http://www.direct2drive.com/). We need to figure out a good way to support a game regardless of which service it's downloaded from.
-
 ## Hyperlinked GUI
 
 Winetricks uses Zenity for its GUI... just barely. We would love to be able to embed links in the GUI to web pages, e.g. the [wine appdb](http://appdb.winehq.org/) or [GameRankings](http://gamerankings.com/) page for each game. Surprisingly, Zenity may support this; see http://www.gtk.org/api/2.6/pango/PangoMarkupFormat.html for more details.
-
-## Moar Games!
-
-Winetricks supports only about 70 games at the moment... a small fraction of the games that people want to run. If you play a lot of Windows games, why not spend the summer making it easy for people to run them on Linux, and helping the Wine developers make them run better there?
