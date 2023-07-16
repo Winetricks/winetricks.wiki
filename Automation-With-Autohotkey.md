@@ -161,10 +161,24 @@ The most common cause of this is the previous `WinWait` being too general, and r
 
 ## Optional Dialogs
 
-Some installers have dialogs that only show up under certain conditions. The general technique for handling these is to have a loop which waits for either the optional dialog(s), and handles them. The loop continues until it sees the dialog after the optional ones, at which point it exits and flow returns to normal. For examples, here's how the verb for `crysis2` does it: 
+Some installers have dialogs that only show up under certain conditions. The general technique for handling these is to have a loop which waits for either the optional dialog(s), and handles them. The loop continues until it sees the dialog after the optional ones, at which point it exits and flow returns to normal. For examples, here's how the `dotnet11` verb does it: 
 
 ```
-Loop { ; On Windows, this window does not pop up ifWinExist, Microsoft Visual C++ 2008 Redistributable Setup { winwait, Microsoft Visual C++ 2008 Redistributable Setup controlclick, Button12 ; Next winwait, Visual C++, License controlclick, Button11 ; Agree controlclick, Button8 ; Install winwait, Setup, configuring winwaitclose winwait, Visual C++, Complete controlclick, Button2 ; Finish break } ifWinExist, Setup, Please read the End User { break } sleep 1000 ; sleep a sec to avoid burning cpu } winwait, Setup, Please read the End User ...
+Loop
+{
+    sleep 1000
+    ifwinexist, Fatal error, Failed to delay load library
+    {
+        WinClose, Fatal error, Failed to delay load library
+        continue
+    }
+    Process, exist, dotnetfx.exe
+    dotnet_pid = %ErrorLevel%  ; Save the value immediately since ErrorLevel is often changed.
+    if dotnet_pid = 0
+    {
+        break
+    }
+}
 ```
 
 To find more examples, search for `Loop` in the winetricks script.
