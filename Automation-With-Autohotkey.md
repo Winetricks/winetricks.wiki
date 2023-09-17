@@ -16,9 +16,9 @@ w_metadata hello apps \
 load_hello()
 {
     w_ahk_do "
-        [http://www.autohotkey.com/docs/commands/Run.htm run] notepad.exe               ; Comments start with semicolons
-        [http://www.autohotkey.com/docs/commands/WinWait.htm winwait] Untitled - Notepad    ; Wait for a window with this exact title to appear
-        [http://www.autohotkey.com/docs/commands/Send.htm send] hello, autohotkey        ; Act as if the user typed those words at the keyboard
+        Run notepad.exe               ; Comments start with semicolons
+        WinWait Untitled - Notepad    ; Wait for a window with this exact title to appear
+        Send hello, autohotkey        ; Act as if the user typed those words at the keyboard
     "
 }
 ```
@@ -26,6 +26,11 @@ load_hello()
 Then try running it with `winetricks hello.verb`.
 
 You should see Notepad open, and "Hello, autohotkey" appear in its document window.
+
+Documentation for the AutoHotkey commands used above:\
+[Run](https://www.autohotkey.com/docs/commands/Run.htm)\
+[WinWait](https://www.autohotkey.com/docs/commands/WinWait.htm)\
+[Send](https://www.autohotkey.com/docs/commands/Send.htm)
 
 # A Real Example: Age of Empires Demo
 
@@ -78,26 +83,26 @@ load_aoe_example()
     w_download http://download.microsoft.com/download/aoe/Trial/1.0/WIN98/EN-US/MSAoE.exe
     cd "$W_CACHE/$W_PACKAGE"
     w_ahk_do "
-        [http://www.autohotkey.com/docs/commands/SetWinDelay.htm SetWinDelay] 1000        ; wait extra second after each winwait
-        [http://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm SetTitleMatchMode], 2    ; allow matching substrings
-        [http://www.autohotkey.com/docs/commands/Run.htm run] MSAoE.exe
-        [http://www.autohotkey.com/docs/commands/WinWait.htm winwait] nosuchwindow    ; We will change this later
+        SetWinDelay 1000        ; wait extra second after each WinWait
+        SetTitleMatchMode, 2    ; allow matching substrings
+        Run MSAoE.exe
+        WinWait nosuchwindow    ; We will change this later
     "
 }
 ```
 
-`SetWinDelay` is needed because installers often aren't ready for keystrokes or mouse clicks right after a window appears.
+[SetWinDelay](http://www.autohotkey.com/docs/commands/SetWinDelay.htm) is needed because installers often aren't ready for keystrokes or mouse clicks right after a window appears.
 
-`SetTitleMatchMode, 2` means future winwait statements should match windows given only a fragment of their full title.
+[SetTitleMatchMode, 2](http://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm) means future `WinWait` statements should match windows given only a fragment of their full title.
 
 Run that as before with `winetricks aoe_example.verb`. Note that an 'H' icon will show up in your system tray; this is Autohotkey's status icon. Right-click on that 'H' icon and select "Window Spy", then click on the installer window's title bar. This will bring up a little window that tells you interesting stuff about the active window and whatever the mouse is pointing at in that window.
 
 Go ahead and install as normal, but before you answer the installer's questions, fire up your editor, put the cursor in between the run and `WinWait` lines in your function, and start writing the Autohotkey commands for what you do as you do it. A few examples: 
 
 * Do you have to press the Enter key? Then write send {Enter}. 
-* Do you have to click a button? Then use the Spy utility you started above to find out the button's name, and write `ControlClick, buttonName`. Alternately, figure out what key to send, and use send to send it.
+* Do you have to click a button? Then use the Spy utility you started above to find out the button's name, and write [ControlClick, buttonName](https://www.autohotkey.com/docs/commands/ControlClick.htm). Alternately, figure out what key to send, and use send to send it.
 * After you click 'Next', be sure to wait for the change to take effect, e.g. by writing `WinWait, windowname, unique text in window`. Otherwise your next click might be sent before the installer is ready! 
-* Be sure to wait for the last window to close by writing `WinWaitClose.`
+* Be sure to wait for the last window to close by writing [WinWaitClose](https://www.autohotkey.com/docs/commands/WinWaitClose.htm).
 
 You should end up with something like this:
 
@@ -109,14 +114,14 @@ load_aoe_demo()
   w_ahk_do "
       SetWinDelay 1000
       SetTitleMatchMode, 2
-      run, MSAoE.exe
-      winwait, Microsoft Age of Empires
+      Run, MSAoE.exe
+      WinWait, Microsoft Age of Empires
       ControlClick, Button1
-      winwait, End User License
+      WinWait, End User License
       ControlClick, Button1
-      winwait, Microsoft Age of Empires, Setup will install
+      WinWait, Microsoft Age of Empires, Setup will install
       ControlClick Button2
-      winwait, Microsoft Age of Empires, Setup has successfully
+      WinWait, Microsoft Age of Empires, Setup has successfully
       ControlClick Button1
       WinWaitClose
   "
@@ -133,15 +138,15 @@ load_aoe_demo()
     w_ahk_do "
         SetWinDelay 1000
         SetTitleMatchMode, 2
-        run, MSAoE.exe
-        winwait, Microsoft Age of Empires
+        Run, MSAoE.exe
+        WinWait, Microsoft Age of Empires
         if ( w_opt_unattended > 0 ) {
             ControlClick, Button1
-            winwait, End User License
+            WinWait, End User License
             ControlClick, Button1
-            winwait, Microsoft Age of Empires, Setup will install
+            WinWait, Microsoft Age of Empires, Setup will install
             ControlClick Button2
-            winwait, Microsoft Age of Empires, Setup has successfully
+            WinWait, Microsoft Age of Empires, Setup has successfully
             ControlClick Button1
         }
         WinWaitClose
@@ -161,24 +166,36 @@ The most common cause of this is the previous `WinWait` being too general, and r
 
 ## Optional Dialogs
 
-Some installers have dialogs that only show up under certain conditions. The general technique for handling these is to have a loop which waits for either the optional dialog(s), and handles them. The loop continues until it sees the dialog after the optional ones, at which point it exits and flow returns to normal. For examples, here's how the `dotnet11` verb does it: 
+Some installers have dialogs that only show up under certain conditions. The general technique for handling these is to have a loop which waits for either of the optional dialog(s), and handles them. The loop continues until it sees the dialog after the optional ones, at which point it exits and flow returns to normal. For examples, here's how the `dotnet11` verb does it: 
 
 ```
 Loop
 {
-    sleep 1000
-    ifwinexist, Fatal error, Failed to delay load library
+    Sleep 1000
+    If WinExist, Fatal error, Failed to delay load library
     {
         WinClose, Fatal error, Failed to delay load library
-        continue
+        Continue
     }
     Process, exist, dotnetfx.exe
     dotnet_pid = %ErrorLevel%  ; Save the value immediately since ErrorLevel is often changed.
-    if dotnet_pid = 0
+    If dotnet_pid = 0
     {
-        break
+        Break
     }
 }
 ```
+
+Documentation for the AutoHotkey commands/control flow statements/expressions used above:\
+[Loop](https://www.autohotkey.com/docs/commands/Loop.htm)\
+[Block](https://www.autohotkey.com/docs/commands/Block.htm)\
+[Sleep](https://www.autohotkey.com/docs/commands/Sleep.htm)\
+[IfExpression](https://www.autohotkey.com/docs/commands/IfExpression.htm)\
+[WinExist](https://www.autohotkey.com/docs/commands/WinExist.htm)\
+[WinClose](https://www.autohotkey.com/docs/commands/WinClose.htm)\
+[Continue](https://www.autohotkey.com/docs/commands/Continue.htm)\
+[Process](https://www.autohotkey.com/docs/commands/Process.htm)\
+[ErrorLevel](https://www.autohotkey.com/docs/commands/ErrorLevel.htm)\
+[Break](https://www.autohotkey.com/docs/commands/Break.htm)
 
 To find more examples, search for `Loop` in the winetricks script.
