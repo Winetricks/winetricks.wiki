@@ -61,7 +61,8 @@ For the moment, the list of supported metadata elements is kept short on purpose
 |---|---|
 |`file1`|file to check in cache to see if installer is cached|
 |`media`|download or dvd (or not set, if not an installable item)|
-|`publisher`|company releasing the app, e.g. "Electronic Arts", "Activision", or "Adobe" * title - name of app (ideally same as name in wine appdb and gamerankings.com)|
+|`publisher`|company releasing the app, e.g. "Electronic Arts", "Activision", or "Adobe"|
+|`title`|name of app (ideally same as name in wine appdb and gamerankings.com)|
 |`year`|year app was released for PC|
 |`wineversion`|version of wine known to work (optional), e.g. 2.0.1.|
 
